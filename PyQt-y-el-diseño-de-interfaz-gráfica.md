@@ -273,7 +273,21 @@ Lanza la aplicación gráfica:
 
 
 ***
+## Resultados:
 
+Resultado esperado:
+
+Al ejecutar el programa con el comando python main.py en la Raspberry Pi, se espera que se despliegue una ventana gráfica compuesta por campos de texto para ingresar el nombre del archivo, el contenido a escribir y el número de repeticiones, además de un botón "Analizar" y dos campos adicionales para mostrar resultados y una vez completados los campos y presionado el botón, el sistema debe crear un archivo con el contenido indicado, escribirlo las veces solicitadas, leer dicho archivo y contar la cantidad de vocales y consonantes, mostrando estos valores en la misma interfaz, este comportamiento confirmaría que la interfaz fue correctamente generada con PyQt5, que los archivos se crean y procesan adecuadamente y que el entorno de ejecución en la Raspberry Pi es funcional.
+
+Resultado obtenido:
+
+Durante la ejecución del programa, la interfaz gráfica se desplegó correctamente en la Raspberry Pi, al ingresar los datos solicitados (nombre de archivo, texto y número de repeticiones) y presionar el botón "Analizar", el archivo lo generado con éxito y el conteo de vocales y consonantes se realizó adecuadamente, mostrando los resultados en los campos esperados.
+
+Errores detectados y calibración:
+
+## Conclusión:
+
+La implementación de este proyecto permitió poner en práctica el diseño y desarrollo de una interfaz gráfica en PyQt5, ejecutada exitosamente en una Raspberry Pi, se demostró la integración de componentes visuales diseñados con Qt Designer con lógica funcional en Python, permitiendo la interacción del usuario con el sistema a través de una interfaz intuitiva, además se pudo crear un archivo de texto con información ingresada por el usuario, realizar un análisis de su contenido y mostrar los resultados directamente en la misma interfaz.
 
 
 
