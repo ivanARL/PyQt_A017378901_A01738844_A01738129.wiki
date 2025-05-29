@@ -116,3 +116,28 @@ with open(nombre_archivo, 'r', encoding='utf-8') as archivo:
 Se abre nuevamente el archivo y se cuentan cuántas vocales y consonantes hay, se usa isalpha() para asegurarse de contar solo letras.
 
 ***
+
+```python
+self.ui.lineEdit_4.setText(str(contador_vocales))
+self.ui.lineEdit_5.setText(str(contador_consonantes))
+
+```
+Se colocan los resultados del conteo directamente en los campos de la interfaz para mostrarlos al usuario.
+
+***
+
+```python
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    ventana = VentanaPrincipal()
+    ventana.show()
+    sys.exit(app.exec_())
+
+
+```
+Este bloque se encarga de iniciar el programa, crea una instancia de la aplicación Qt, muestra la ventana y mantiene el programa corriendo hasta que se cierre.
+
+***
+
+
+
