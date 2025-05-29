@@ -11,7 +11,7 @@ En esta actividad se desarrolló una aplicación con interfaz gráfica utilizand
 
 ## Metodología:
 
-Para llevar a cabo la práctica, se desarrolló una interfaz gráfica básica utilizando PyQt5 para ser ejecutada en una Raspberry Pi, el procedimiento seguido fue el siguiente:
+**Para llevar a cabo la práctica, se desarrolló una interfaz gráfica básica utilizando PyQt5 para ser ejecutada en una Raspberry Pi, el procedimiento seguido fue el siguiente:**
 
 Diseño de la interfaz gráfica: Se utilizó Qt Designer para crear visualmente una interfaz gráfica compuesta por campos de texto para ingresar el nombre del archivo, el contenido a escribir y el número de repeticiones; un botón denominado "Analizar"; y dos campos adicionales para mostrar los resultados del conteo de vocales y consonantes.
 
