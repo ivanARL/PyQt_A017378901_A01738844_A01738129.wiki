@@ -6,9 +6,10 @@ En esta actividad se desarrolló una aplicación con interfaz gráfica utilizand
 ## Herramientas utilizadas:
 
 * Raspberry Pi
+* PyQt5
+* Qt Designer
+* pyuic5
 
-* Cables jumpers (hembra-hembra)
-
-* Fuente de alimentación estable para la Raspberry Pi
+Metodología:
 
 
