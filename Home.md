@@ -1,1 +1,1 @@
-Welcome to the PyQt-y-el-dise-o-de-interfaz-gr-fica_ ho 
+ji
