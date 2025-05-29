@@ -15,14 +15,104 @@ En esta actividad se desarrolló una aplicación con interfaz gráfica utilizand
 
 Diseño de la interfaz gráfica: Se utilizó Qt Designer para crear visualmente una interfaz gráfica compuesta por campos de texto para ingresar el nombre del archivo, el contenido a escribir y el número de repeticiones; un botón denominado "Analizar"; y dos campos adicionales para mostrar los resultados del conteo de vocales y consonantes.
 
-Generación del archivo de interfaz: Con el comando pyuic5, se generó automáticamente un archivo Python a partir del archivo .ui creado en Qt Designer, este archivo define la estructura visual de la interfaz y se integró como módulo en el código principal.
+Generación del archivo de interfaz: Con el comando pyuic5 interfaz.ui -o interfaz.py, se generó automáticamente un archivo Python a partir del archivo .ui creado en Qt Designer. Este archivo define la estructura visual de la interfaz y se integró como módulo en el código principal.
 
-Desarrollo de la lógica funcional: Se programó una clase principal que hereda de QWidget, donde se instancia la interfaz gráfica y se define la funcionalidad del botón "Analizar", al hacer clic, el programa valida que los campos estén correctamente llenos, crea un archivo de texto con el nombre indicado y escribe en él la frase ingresada el número de veces especificado.
+Desarrollo de la lógica funcional: Se programó una clase principal llamada VentanaPrincipal, que hereda de QWidget, donde se instancia la interfaz gráfica a través de la clase Ui_MainWindow y se define la funcionalidad del botón "Analizar". Al hacer clic, el programa valida que los campos estén correctamente llenos, crea un archivo de texto con el nombre indicado y escribe en él la frase ingresada el número de veces especificado.
 
-Procesamiento del archivo: Una vez creado el archivo, el programa lo abre, lee su contenido y realiza un análisis para contar la cantidad total de vocales y consonantes presentes, los resultados se presentan automáticamente en los campos correspondientes de la interfaz.
+Procesamiento del archivo: Una vez creado el archivo, el programa lo abre, lee su contenido línea por línea y realiza un análisis caracter por caracter para contar la cantidad total de vocales y consonantes presentes. Los resultados se presentan automáticamente en los campos correspondientes de la interfaz gráfica.
 
 Ejecución en entorno real: El programa fue ejecutado desde la terminal de la Raspberry Pi mediante el comando python main.py, permitiendo verificar su funcionamiento completo en un entorno real con interacción directa por parte del usuario.
 
+**Por otro lado, nuestras condiciones de operación, fueron:**
+
+Compatibilidad del entorno: El programa fue ejecutado en una Raspberry Pi con sistema operativo compatible con Python 3 y PyQt5, asegurando una correcta integración entre el entorno gráfico y el hardware.
+
+Requisitos de entrada del usuario: Todos los campos de texto deben estar completos antes de presionar el botón "Analizar", y el número de repeticiones debe ser un valor numérico entero positivo para evitar errores en la creación del archivo, en caso de errores de entrada o escritura, el programa muestra mensajes de advertencia o error utilizando QMessageBox.
+
+## Análisis del código:
+
+**interfaz.py**
+
+```python
+from PyQt5.QtWidgets import QApplication, QWidget, QMessageBox
+from interfaz import Ui_MainWindow
+import sys
+
+class VentanaPrincipal(QWidget):
+
+```
+Se importan los módulos necesarios y la clase Ui_MainWindow desde el archivo interfaz.py, luego se define la clase principal VentanaPrincipal, que será la ventana que aparece al ejecutar el programa.
+
+***
+
+```python
+def __init__(self):
+    super().__init__()
+    self.ui = Ui_MainWindow()
+    self.ui.setupUi(self)
+    self.ui.pushButton.clicked.connect(self.analizar_texto)
+
+```
+Este es el constructor de la ventana principal, aquí se carga la interfaz, se dibujan los elementos y se conecta el botón "Analizar" a la función analizar_texto, que ejecutará toda la lógica.
+
+***
+
+```python
+nombre_archivo = self.ui.lineEdit.text().strip()
+texto = self.ui.lineEdit_2.text().strip()
+repeticiones_str = self.ui.lineEdit_3.text().strip()
+
+if not nombre_archivo or not texto or not repeticiones_str.isdigit():
+    QMessageBox.warning(self, "Error", "Por favor llena todos los campos correctamente.")
+    return
+
+```
+Se recuperan los datos ingresados por el usuario y luego se verifica que los campos no estén vacíos y que el número de repeticiones sea un número válido.
+
+***
+
+```python
+nombre_archivo = self.ui.lineEdit.text().strip()
+texto = self.ui.lineEdit_2.text().strip()
+repeticiones_str = self.ui.lineEdit_3.text().strip()
+
+if not nombre_archivo or not texto or not repeticiones_str.isdigit():
+    QMessageBox.warning(self, "Error", "Por favor llena todos los campos correctamente.")
+    return
+
+```
+Se recuperan los datos ingresados por el usuario y luego se verifica que los campos no estén vacíos y que el número de repeticiones sea un número válido.
+
+***
+
+```python
+with open(nombre_archivo, 'w', encoding='utf-8') as archivo:
+    for _ in range(int(repeticiones_str)):
+        archivo.write(texto + '\n')
+
+
+```
+Se crea el archivo de texto con el nombre ingresado, y se escribe la frase el número de veces indicado.
+
+***
+
+```python
+vocales = 'aeiouAEIOU'
+contador_vocales = 0
+contador_consonantes = 0
+
+with open(nombre_archivo, 'r', encoding='utf-8') as archivo:
+    for linea in archivo:
+        for caracter in linea:
+            if caracter.isalpha():
+                if caracter in vocales:
+                    contador_vocales += 1
+                else:
+                    contador_consonantes += 1
 
 
 
+```
+Se abre nuevamente el archivo y se cuentan cuántas vocales y consonantes hay, se usa isalpha() para asegurarse de contar solo letras.
+
+***
