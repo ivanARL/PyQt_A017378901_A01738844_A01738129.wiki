@@ -213,7 +213,64 @@ except Exception as e:
 
 
 ```
-Importa los elementos necesarios para crear una aplicación gráfica (QApplication, QWidget, QMessageBox), el diseño de la interfaz generado desde Qt Designer (Ui_MainWindow) y sys para ejecutar el programa desde la terminal.
+Crea un archivo con el nombre ingresado y escribe la frase la cantidad de veces indicada y si ocurre un error muestra un mensaje de error crítico.
+
+***
+
+```python
+vocales = 'aeiouAEIOU'
+contador_vocales = 0
+contador_consonantes = 0
+
+try:
+    with open(nombre_archivo, 'r', encoding='utf-8') as archivo:
+        for linea in archivo:
+            for caracter in linea:
+                if caracter.isalpha():
+                    if caracter in vocales:
+                        contador_vocales += 1
+                    else:
+                        contador_consonantes += 1
+except Exception as e:
+    QMessageBox.critical(self, "Error al leer archivo", str(e))
+    return
+
+```
+Lee el archivo recién creado y cuenta:
+
+* Vocales (usando el string 'aeiouAEIOU').
+
+* Consonantes (cualquier letra no vocal).
+
+Se asegura de contar solo caracteres alfabéticos con .isalpha().
+
+***
+
+```python
+self.ui.lineEdit_4.setText(str(contador_vocales))
+self.ui.lineEdit_5.setText(str(contador_consonantes))
+
+```
+Muestra el número de vocales y consonantes en los campos de la interfaz gráfica, lineEdit_4 → muestra el total de vocales y lineEdit_5 → muestra el total de consonantes.
+
+***
+```python
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    ventana = VentanaPrincipal()
+    ventana.show()
+    sys.exit(app.exec_())
+
+
+```
+Lanza la aplicación gráfica:
+
+* Crea una instancia de la aplicación (QApplication).
+
+* Muestra la ventana (ventana.show()).
+
+* Inicia el bucle principal de eventos (app.exec_()), que mantiene la interfaz funcionando hasta que el usuario la cierre.
+
 
 ***
 
