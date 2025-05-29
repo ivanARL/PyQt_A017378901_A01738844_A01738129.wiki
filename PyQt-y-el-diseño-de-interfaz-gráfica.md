@@ -139,5 +139,84 @@ Este bloque se encarga de iniciar el programa, crea una instancia de la aplicaci
 
 ***
 
+**main.py**
+
+```python
+from PyQt5.QtWidgets import QApplication, QWidget, QMessageBox
+from interfaz import Ui_MainWindow
+import sys
+
+```
+Importa los elementos necesarios para crear una aplicación gráfica (QApplication, QWidget, QMessageBox), el diseño de la interfaz generado desde Qt Designer (Ui_MainWindow) y sys para ejecutar el programa desde la terminal.
+
+***
+
+```python
+class VentanaPrincipal(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.ui = Ui_MainWindow()
+        self.ui.setupUi(self)
+        self.ui.pushButton.clicked.connect(self.analizar_texto)
+
+
+```
+Define la clase que contiene toda la lógica del programa.
+
+* Ui_MainWindow() carga la interfaz gráfica.
+
+* setupUi(self) dibuja los elementos en la ventana.
+
+* Se conecta el botón "Analizar" a la función analizar_texto, que se ejecutará cuando se presione.
+
+***
+
+```python
+def analizar_texto(self):
+    nombre_archivo = self.ui.lineEdit.text().strip()
+    texto = self.ui.lineEdit_2.text().strip()
+    repeticiones_str = self.ui.lineEdit_3.text().strip()
+
+    if not nombre_archivo or not texto or not repeticiones_str.isdigit():
+        QMessageBox.warning(self, "Error", "Por favor llena todos los campos correctamente.")
+        return
+
+    repeticiones = int(repeticiones_str)
+
+```
+Recoge los valores introducidos por el usuario en los campos:
+
+* lineEdit → nombre del archivo.
+
+* lineEdit_2 → texto a escribir.
+
+* lineEdit_3 → número de repeticiones.
+
+Valida que:
+
+* No estén vacíos.
+
+* El número de repeticiones sea un entero positivo.
+
+* Si algo está mal, muestra un mensaje de advertencia.
+
+***
+
+```python
+try:
+    with open(nombre_archivo, 'w', encoding='utf-8') as archivo:
+        for _ in range(repeticiones):
+            archivo.write(texto + '\n')
+except Exception as e:
+    QMessageBox.critical(self, "Error al escribir archivo", str(e))
+    return
+
+
+```
+Importa los elementos necesarios para crear una aplicación gráfica (QApplication, QWidget, QMessageBox), el diseño de la interfaz generado desde Qt Designer (Ui_MainWindow) y sys para ejecutar el programa desde la terminal.
+
+***
+
+
 
 
