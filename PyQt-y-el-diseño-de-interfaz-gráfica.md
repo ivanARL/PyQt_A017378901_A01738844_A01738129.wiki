@@ -294,5 +294,5 @@ Durante el desarrollo, uno de los primeros inconvenientes fue la instalación de
 
 ## Conclusión:
 
-La implementación de este proyecto permitió poner en práctica el desarrollo de una aplicación interactiva utilizando la biblioteca Pygame, ejecutada satisfactoriamente en una Raspberry Pi, se logró integrar gráficos, animaciones y sonidos en un entorno de juego sencillo, en el que dos personajes interactúan en tiempo real con el usuario mediante el uso del mouse, además, se evidenció la correcta gestión de recursos externos como imágenes y sonidos, así como la implementación de detección de colisiones y reacciones visuales.
+La implementación de este proyecto permitió poner en práctica el diseño y desarrollo de una interfaz gráfica en PyQt5, ejecutada exitosamente en una Raspberry Pi, se demostró la integración de componentes visuales diseñados con Qt Designer con lógica funcional en Python, permitiendo la interacción del usuario con el sistema a través de una interfaz intuitiva, además se pudo crear un archivo de texto con información ingresada por el usuario, realizar un análisis de su contenido y mostrar los resultados directamente en la misma interfaz. 
 
