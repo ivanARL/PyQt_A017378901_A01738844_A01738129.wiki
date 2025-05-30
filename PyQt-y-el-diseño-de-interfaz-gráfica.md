@@ -10,6 +10,7 @@ En esta actividad se desarrolló una aplicación con interfaz gráfica utilizand
 * Raspberry Pi
 * PyQt5
 * Qt Designer
+* * Editor de código (VS Code)
 
 ## Metodología:
 
