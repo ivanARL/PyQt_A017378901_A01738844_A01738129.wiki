@@ -284,6 +284,9 @@ Resultado obtenido:
 Durante la ejecución del programa, la interfaz gráfica se desplegó correctamente en la Raspberry Pi, al ingresar los datos solicitados (nombre de archivo, texto y número de repeticiones) y presionar el botón "Analizar", el archivo lo generado con éxito y el conteo de vocales y consonantes se realizó adecuadamente, mostrando los resultados en los campos esperados.
 
 Errores detectados y calibración:
+Durante el desarrollo, uno de los primeros inconvenientes fue la instalación de las librerías necesarias, especialmente PyQt5, ya que en la Raspberry Pi no fue posible instalarla directamente con pip debido a problemas de compatibilidad. Para resolverlo, se utilizó el gestor de paquetes apt con el comando sudo apt install python3-pyqt5, lo que permitió instalar una versión compatible del entorno gráfico.
+
+[Link de video prueba:](https://youtu.be/BM_33e4D-qQ)
 
 ## Conclusión:
 
